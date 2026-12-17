@@ -11,17 +11,17 @@ const shortEntries = projects.filter((entry) => entry.data.tier === 'short');
 
 // Remove this, and {jobSearch} in the Contact section, when the job search is over.
 const jobSearch =
-  'I’m looking for a full-time web role at an organization working on conservation, animal protection, or sustainability.';
+  'I’m looking for a full-time role on an engineering team, working on integrations, data pipelines, or internal tools. I’d especially like to work somewhere focused on conservation, climate, animal protection, or public services.';
 
 const description =
-  'Benjamin Reiner is a web developer in Massachusetts who builds and maintains websites for mission-driven organizations, mostly on the CMS and integrations side.';
+  'Benjamin Reiner is a developer in Massachusetts who builds integrations, data pipelines, and tools that small teams can run on their own.';
 
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: SITE.name,
   url: new URL('/', Astro.site).href,
-  jobTitle: 'Web Developer',
+  jobTitle: 'Software Developer',
   description,
   address: { '@type': 'PostalAddress', addressRegion: 'MA', addressCountry: 'US' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Northeastern University' },
@@ -29,14 +29,14 @@ const person = {
 };
 ---
 
-<Layout title="Benjamin Reiner, web developer" description={description}>
+<Layout title="Benjamin Reiner, software developer" description={description}>
   <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
   <h1>{SITE.name}</h1>
   <p>
-    I’m a web developer in Massachusetts. Since 2019 I’ve been building and maintaining websites,
-    mostly for nonprofits and small organizations where one or two people look after the site on top
-    of their other work. Most of what I do is on the technical side, especially setting up content
-    management systems and connecting sites to other services.
+    I’m a developer in Massachusetts. Since 2019 I’ve been building and maintaining websites, mostly
+    for nonprofits and small organizations where one or two people look after the site on top of
+    their other work. The part I like best is behind the pages: connecting a site to other services,
+    moving data between them, and building tools that staff can use on their own.
   </p>
   <p>
     When I’m not working, I’m usually out birding or hiking at a state park or a Mass Audubon
@@ -61,8 +61,8 @@ const person = {
     <h2>Contact</h2>
     <p>
       {jobSearch}
-      I’m also open to contract work with small organizations. The best way to reach me is by email
-      at <Fragment set:html={mailtoLink(SITE.email)} />.
+      I’m also open to contract work on integrations and data projects. The best way to reach me is
+      by email at <Fragment set:html={mailtoLink(SITE.email)} />.
     </p>
   </section>
 </Layout>
