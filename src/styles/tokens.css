@@ -7,6 +7,7 @@
     --muted: light-dark(#585e4e, #a4a995);
     --link: light-dark(#3e5024, #b3c287);
     --rule: light-dark(#d5d5c7, #30352a);
+    --code-bg: light-dark(#fff, #121212);
     --contour: light-dark(rgb(31 35 27 / 4.55%), rgb(227 228 217 / 5.25%));
 
     --column: 36rem;
