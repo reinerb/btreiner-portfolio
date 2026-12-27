@@ -1,6 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { CATEGORIES, TAGS } from './notes';
 
 // One .mdx file per case study.
 const work = defineCollection({
@@ -39,6 +40,30 @@ const projects = defineCollection({
     .refine((d) => !d.caseStudy || Boolean(d.linkLabel), {
       error: 'linkLabel is required when caseStudy is set',
       path: ['linkLabel'],
+    }),
+});
+
+// One .mdx file per post. The file name is its address: /notes/<file name>/.
+const notes = defineCollection({
+  loader: glob({ pattern: '*.mdx', base: './src/content/notes' }),
+  schema: z
+    .strictObject({
+      title: z.string(),
+      description: z.string().min(50).max(160),
+      date: z.date(),
+      updated: z.date().optional(),
+      category: z.enum(Object.keys(CATEGORIES) as (keyof typeof CATEGORIES)[]),
+      tags: z
+        .array(z.enum(Object.keys(TAGS) as (keyof typeof TAGS)[]))
+        .min(1)
+        .max(3)
+        .refine((tags) => new Set(tags).size === tags.length, { error: 'a tag is listed twice' }),
+      project: reference('work').optional(),
+      draft: z.boolean().default(false),
+    })
+    .refine((d) => !d.updated || d.updated >= d.date, {
+      error: 'updated is earlier than date',
+      path: ['updated'],
     }),
 });
 
@@ -93,4 +118,4 @@ const resume = defineCollection({
   }),
 });
 
-export const collections = { work, projects, resume };
+export const collections = { work, projects, notes, resume };
