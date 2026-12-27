@@ -41,5 +41,14 @@ export default defineConfig({
         ],
       },
     },
+    {
+      name: 'JetBrains Mono',
+      cssVariable: '--font-mono',
+      provider: fontProviders.local(),
+      fallbacks: ['monospace'],
+      options: {
+        variants: [{ weight: 400, style: 'normal', src: ['./src/fonts/jetbrains-mono-400.woff2'] }],
+      },
+    },
   ],
 });

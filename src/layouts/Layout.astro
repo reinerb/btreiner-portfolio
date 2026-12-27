@@ -6,7 +6,6 @@ import { Font } from 'astro:assets';
 import '../styles/global.css';
 
 interface Props {
-  /** The full page title, suffix included. */
   title: string;
   description?: string;
   noindex?: boolean;
@@ -47,6 +46,7 @@ const path = Astro.url.pathname;
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-heading" preload={[{ weight: 500, style: 'normal' }]} />
     <Font cssVariable="--font-body" preload={[{ weight: 400, style: 'normal' }]} />
+    <Font cssVariable="--font-mono" />
     <slot name="head" />
   </head>
   <body>

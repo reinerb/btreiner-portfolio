@@ -122,4 +122,8 @@
     font-family: var(--font-mono);
     font-size: 0.9em;
   }
+
+  :not(pre) > code {
+    font-variant-ligatures: none;
+  }
 }
