@@ -1,0 +1,58 @@
+---
+title: Putting train times on an e-ink screen
+description: Notes on my first hardware project, a small Adafruit MagTag display that shows the next three trains at my local station.
+date: 2027-01-11
+category: workshop
+tags: [electronics, circuitpython]
+draft: true
+---
+
+import Figure from '../../components/Figure.astro';
+import display from '../../assets/notes/magtag-display.webp';
+
+This is my first hardware project. It's a small display that sits on my desk and shows the next three trains at my local station. It runs on an Adafruit MagTag, and I built the first version in a morning. It's part of the same project as [the collector](/notes/collecting-train-times/), though the two aren't connected yet.
+
+<Figure
+  src={display}
+  alt="A small e-ink screen in a red, arrow-shaped plastic case, lying on a white desk and plugged in with a white USB cable. The screen reads Inbound, then lists three times: 1:34 On time, 2:30, and 3:15. Four small buttons run along the bottom edge."
+  caption="The next three inbound trains. The first has a live prediction, and the other two show only their scheduled times."
+  wide
+  photo
+/>
+
+## What it shows
+
+Each train has its scheduled time. If the MBTA has a live prediction, the display also says "On time" or gives the new time, and it marks canceled trains. One button switches between inbound and outbound. The display checks for new times every two minutes and redraws the screen only if something has changed.
+
+## Waiting for the screen
+
+An e-ink screen flashes two or three times when it refreshes. My first version redrew the screen as soon as I pressed the button. I pressed it a few times quickly while the screen was still flashing, and the program crashed.
+
+Now, pressing the button changes what the screen should show, and a loop compares that with what it's showing. It redraws only when the two are different and the screen is ready:
+
+```python
+if (
+    wanted is not None
+    and wanted != shown
+    and display.time_to_refresh == 0
+    and not display.busy
+):
+    draw(*wanted)
+    shown = wanted
+```
+
+## Working out the time
+
+In transit schedules, the day doesn't end at midnight. A train at 12:30 a.m. counts as part of the day before, so its time is 24:30. The MBTA's API works the same way, so between midnight and 3 a.m., the display adds 24 to the hour before it asks for trains.
+
+I also had to handle daylight saving time myself. The display gets the time from the internet in UTC, and a short function works out whether Massachusetts is four or five hours behind, including which Sundays the clocks change.
+
+## Coming from web development
+
+VS Code knows a lot less about the board than it does about the code I usually write, so it can't help me as much, and that makes the code feel less predictable. It's also more predictable in one way, because I don't have to think about what users might do. I can tell the board to do one thing and then the next, and I get the same result every time, even if it isn't always the one I expected.
+
+I planned from the start to keep the code for times and trains separate from the code that talks to the board. That let me test most of it on my computer.
+
+## Where it is now
+
+The display runs every day, plugged in over USB. I'm happy with how it works, but I'd like it to look nicer, maybe closer to a departures board. The code is [on GitHub](https://github.com/reinerb/mbta-tracker).
