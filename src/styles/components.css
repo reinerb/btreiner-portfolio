@@ -74,6 +74,19 @@
     }
   }
 
+  .note pre {
+    margin: 1.4em 0;
+    padding: 0.9em 1.1em;
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    font-size: 0.75em;
+    line-height: 1.55;
+
+    code {
+      font-size: inherit;
+    }
+  }
+
   main > article > h2 {
     margin-top: 1.6em;
   }

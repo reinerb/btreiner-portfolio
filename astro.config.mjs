@@ -7,6 +7,12 @@ export default defineConfig({
   site: 'https://btreiner.com',
   trailingSlash: 'always',
   integrations: [mdx(), sitemap()],
+  markdown: {
+    shikiConfig: {
+      themes: { light: 'vitesse-light', dark: 'vitesse-dark' },
+      defaultColor: 'light-dark()',
+    },
+  },
   fonts: [
     {
       name: 'Piazzolla',
