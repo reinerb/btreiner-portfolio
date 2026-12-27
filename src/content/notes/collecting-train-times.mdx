@@ -1,0 +1,47 @@
+---
+title: Collecting train times every minute
+description: The first step in a train-tracking project is a small Python program that saves the MBTA's predictions for my local station every minute.
+date: 2027-01-04
+category: desk
+tags: [python, data]
+draft: true
+---
+
+I can see trains come into the station from my window, and I thought it would be cool to have something that told me when to expect the next one. I'm building a small display for that with an Adafruit MagTag, a board with an e-ink screen that runs CircuitPython.
+
+I'd also like it to learn how the trains usually run. If one is usually 4 minutes late, the display should be able to say so. That takes a record of past trains, so I started with a program that collects one.
+
+## What it does
+
+The collector is a Python program that runs in Docker on my home server. Once a minute, it asks the MBTA's API about trains at my station, first inbound and then outbound, and saves both answers in a Postgres database. Each answer covers trains from an hour ago to an hour and a half from now, with their scheduled times and any live predictions.
+
+It asks that often because the predictions change. Checking every minute means I have an up-to-date prediction for each train.
+
+## Saving the whole response
+
+The collector doesn't decide what's worth keeping. It checks that the response has a list of schedules in it, then saves all of it as it arrived. Picking out the useful parts is a job for later steps in the pipeline. If I change my mind about what's useful, I'll still have the original responses.
+
+I left out Pydantic for the same reason. It would turn each response into typed Python objects, which means interpreting the data, and I didn't want this step to do that.
+
+## Unique pairs
+
+Each row in the database has a source, which is the direction, and the time it was fetched. The same direction shouldn't be saved twice for the same time, so I wanted each pair to be unique:
+
+```sql
+source TEXT NOT NULL,
+fetched_at timestamptz NOT NULL,
+UNIQUE (source, fetched_at)
+```
+
+That's different from making each column unique:
+
+```sql
+source TEXT UNIQUE NOT NULL,
+fetched_at timestamptz UNIQUE NOT NULL
+```
+
+In the second version, no source can ever repeat, so the table could only hold one inbound row and one outbound row. After that, it would turn away everything else. Fortunately, I was able to catch this before it caused any trouble in the real database.
+
+## Where it is now
+
+The collector has been running since late December 2026. It isn't connected to the display yet, so for now the MagTag gets its times straight from the MBTA. The code for both is [on GitHub](https://github.com/reinerb/mbta-tracker).
