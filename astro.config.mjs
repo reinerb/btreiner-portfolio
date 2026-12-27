@@ -2,6 +2,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { readableColors } from './src/lib/code-colors';
 
 export default defineConfig({
   site: 'https://btreiner.com',
@@ -11,6 +12,7 @@ export default defineConfig({
     shikiConfig: {
       themes: { light: 'vitesse-light', dark: 'vitesse-dark' },
       defaultColor: 'light-dark()',
+      transformers: [readableColors],
     },
   },
   fonts: [
