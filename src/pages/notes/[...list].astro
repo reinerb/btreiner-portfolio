@@ -1,41 +1,83 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import NoteList from '../../components/NoteList.astro';
-import { getNotes, usedCategories } from '../../lib/notes';
+import { getNotes, usedCategories, type Category, type Note } from '../../lib/notes';
 import { CATEGORIES, CATEGORY_DESCRIPTIONS } from '../../notes';
 import { SITE } from '../../site';
+
+interface Props {
+  title: string;
+  description: string;
+  intro: string;
+  notes: Note[];
+  categories?: Category[];
+}
 
 export async function getStaticPaths() {
   const notes = await getNotes();
   if (notes.length === 0) return [];
 
-  return [{ params: { list: undefined }, props: { notes } }];
+  const categories = usedCategories(notes);
+
+  const all = {
+    params: { list: undefined },
+    props: {
+      title: 'Notes',
+      description:
+        'Short posts by Benjamin Reiner about what he’s learning and working on, mostly Python, data, and electronics.',
+      intro:
+        'Short posts about what I’m learning and working on, mostly Python, data, and electronics.',
+      notes,
+      categories,
+    },
+  };
+
+  const byCategory = categories.map((category) => ({
+    params: { list: category },
+    props: {
+      title: `${CATEGORIES[category]} notes`,
+      description: `Posts in the ${CATEGORIES[category]} category of Benjamin Reiner’s notes, newest first.`,
+      intro: CATEGORY_DESCRIPTIONS[category],
+      notes: notes.filter((note) => note.data.category === category),
+    },
+  }));
+
+  return [all, ...byCategory];
 }
 
-const { notes } = Astro.props;
+const { title, description, intro, notes, categories } = Astro.props;
 ---
 
-<Layout
-  title={`Notes · ${SITE.name}`}
-  description="Short posts by Benjamin Reiner about what he’s learning and working on, mostly Python, data, and electronics."
->
-  <h1>Notes</h1>
-  <p>Short posts about what I’m learning and working on, mostly Python, data, and electronics.</p>
+<Layout title={`${title} · ${SITE.name}`} description={description}>
+  <h1>{title}</h1>
+  <p>{intro}</p>
 
-  <section>
-    <h2>Categories</h2>
-    <dl class="facts">
-      {usedCategories(notes).map((category) => (
-        <div>
-          <dt>{CATEGORIES[category]}</dt>
-          <dd>{CATEGORY_DESCRIPTIONS[category]}</dd>
-        </div>
-      ))}
-    </dl>
-  </section>
+  {categories && (
+    <section>
+      <h2>Categories</h2>
+      <dl class="facts">
+        {categories.map((category) => (
+          <div>
+            <dt>
+              <a href={`/notes/${category}/`}>{CATEGORIES[category]}</a>
+            </dt>
+            <dd>{CATEGORY_DESCRIPTIONS[category]}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
 
   <section>
     <h2>Posts</h2>
     <NoteList notes={notes} />
   </section>
+
+  {!categories && (
+    <nav class="case-nav" aria-label="More notes">
+      <p>
+        <a href="/notes/">All notes</a>
+      </p>
+    </nav>
+  )}
 </Layout>
