@@ -22,6 +22,7 @@ These need a build in `dist/` first:
 Content lives in `src/content/`, with schemas in `src/content.config.ts`. A missing or malformed field fails the build.
 
 - `work/` has the case studies, in MDX.
+- `notes/` has the blog posts, in MDX. A post with `draft: true` shows under `pnpm dev` and is left out of builds. The categories and tags are listed in `src/notes.ts`.
 - `projects/` has one file per home page entry, with its tier and order. A case study entry points to its page in `work/`.
 - `resume/` has the resume data, in YAML.
 

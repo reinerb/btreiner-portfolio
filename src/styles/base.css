@@ -122,4 +122,14 @@
     font-family: var(--font-mono);
     font-size: 0.9em;
   }
+
+  :not(pre) > code {
+    padding: 0.1em 0.35em;
+    background-color: var(--code-bg);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    font-size: 0.82em;
+    font-variant-ligatures: none;
+    box-decoration-break: clone;
+  }
 }

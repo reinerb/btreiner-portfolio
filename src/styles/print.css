@@ -61,6 +61,10 @@
       break-after: avoid;
     }
 
+    .note pre {
+      white-space: pre-wrap;
+    }
+
     .entry,
     .flow li,
     .figure {
