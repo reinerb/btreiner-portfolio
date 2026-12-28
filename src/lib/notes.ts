@@ -2,6 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { CATEGORIES, TAGS } from '../notes';
 
 export type Note = CollectionEntry<'notes'>;
+export type Category = Note['data']['category'];
 
 const RESERVED = [...Object.keys(CATEGORIES), 'tags'];
 
@@ -19,6 +20,11 @@ export async function getNotes(): Promise<Note[]> {
   return notes
     .filter((note) => import.meta.env.DEV || !note.data.draft)
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+}
+
+export function usedCategories(notes: Note[]): Category[] {
+  const all = Object.keys(CATEGORIES) as Category[];
+  return all.filter((category) => notes.some((note) => note.data.category === category));
 }
 
 export function noteTopics({ data }: Note): string {

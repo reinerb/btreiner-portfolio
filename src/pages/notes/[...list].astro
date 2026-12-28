@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NoteList from '../../components/NoteList.astro';
+import { getNotes, usedCategories } from '../../lib/notes';
+import { CATEGORIES, CATEGORY_DESCRIPTIONS } from '../../notes';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  if (notes.length === 0) return [];
+
+  return [{ params: { list: undefined }, props: { notes } }];
+}
+
+const { notes } = Astro.props;
+---
+
+<Layout
+  title={`Notes · ${SITE.name}`}
+  description="Short posts by Benjamin Reiner about what he’s learning and working on, mostly Python, data, and electronics."
+>
+  <h1>Notes</h1>
+  <p>Short posts about what I’m learning and working on, mostly Python, data, and electronics.</p>
+
+  <section>
+    <h2>Categories</h2>
+    <dl class="facts">
+      {usedCategories(notes).map((category) => (
+        <div>
+          <dt>{CATEGORIES[category]}</dt>
+          <dd>{CATEGORY_DESCRIPTIONS[category]}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section>
+    <h2>Posts</h2>
+    <NoteList notes={notes} />
+  </section>
+</Layout>
