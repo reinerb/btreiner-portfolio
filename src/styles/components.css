@@ -74,6 +74,11 @@
     }
   }
 
+  .notes-title {
+    width: fit-content;
+    view-transition-name: notes-title;
+  }
+
   .notes-categories {
     view-transition-name: notes-categories;
 

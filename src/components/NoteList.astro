@@ -4,13 +4,17 @@ import { noteTopics, type Note } from '../lib/notes';
 
 interface Props {
   notes: Note[];
+  compact?: boolean;
 }
 
-const { notes } = Astro.props;
+const { notes, compact = false } = Astro.props;
 ---
 
 {notes.map((note) => (
-  <article class="entry" style={`view-transition-name: entry-${note.id}`}>
+  <article
+    class:list={['entry', { 'entry-short': compact }]}
+    style={`view-transition-name: entry-${note.id}`}
+  >
     <h3 style={`view-transition-name: ${note.id}`}>
       <a href={`/notes/${note.id}/`}>{note.data.title}</a>
     </h3>
@@ -18,6 +22,6 @@ const { notes } = Astro.props;
       <NoteDate date={note.data.date} /> · {noteTopics(note)}
       {note.data.draft && ' · Draft'}
     </p>
-    <p>{note.data.description}</p>
+    {!compact && <p>{note.data.description}</p>}
   </article>
 ))}

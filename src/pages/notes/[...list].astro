@@ -65,7 +65,7 @@ const { title, description, intro, notes, categories, current } = Astro.props;
 
 <Layout title={`${title} · ${SITE.name}`} description={description}>
   <FeedLink slot="head" />
-  <h1>{title}</h1>
+  <h1 class="notes-title">{title}</h1>
   <p>{intro}</p>
 
   <section class="notes-categories">
