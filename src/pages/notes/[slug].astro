@@ -2,17 +2,19 @@
 import { getEntry, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import NoteDate from '../../components/NoteDate.astro';
-import { getNotes } from '../../lib/notes';
-import { CATEGORIES, TAGS } from '../../notes';
+import FeedLink from '../../components/FeedLink.astro';
+import { getNotes, tagLabels, tagsWithPages } from '../../lib/notes';
+import { CATEGORIES } from '../../notes';
 import { SITE } from '../../site';
 
 export async function getStaticPaths() {
   const notes = await getNotes();
-  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+  const linkedTags = tagsWithPages(notes);
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note, linkedTags } }));
 }
 
-const { note } = Astro.props;
-const { title, description, date, updated, category, tags, project, draft } = note.data;
+const { note, linkedTags } = Astro.props;
+const { title, description, date, updated, category, project, draft } = note.data;
 const { Content } = await render(note);
 
 const caseStudy = project && (await getEntry(project));
@@ -22,9 +24,10 @@ if (project && !caseStudy) {
 ---
 
 <Layout title={`${title} · ${SITE.name}`} description={description}>
+  <FeedLink slot="head" />
   <article class="note">
     <header class="case-header">
-      <h1>{title}</h1>
+      <h1 style={`view-transition-name: ${note.id}`}>{title}</h1>
       <dl class="facts">
         <div>
           <dt>Posted</dt>
@@ -42,11 +45,20 @@ if (project && !caseStudy) {
         )}
         <div>
           <dt>Category</dt>
-          <dd>{CATEGORIES[category]}</dd>
+          <dd>
+            <a href={`/notes/${category}/`}>{CATEGORIES[category]}</a>
+          </dd>
         </div>
         <div>
           <dt>Tags</dt>
-          <dd>{tags.map((tag) => TAGS[tag]).join(', ')}</dd>
+          <dd>
+            {tagLabels(note).map(({ tag, label }, index) => (
+              <Fragment>
+                {index > 0 && ', '}
+                {linkedTags.includes(tag) ? <a href={`/notes/tags/${tag}/`}>{label}</a> : label}
+              </Fragment>
+            ))}
+          </dd>
         </div>
         {draft && (
           <div>
@@ -58,12 +70,15 @@ if (project && !caseStudy) {
     </header>
     <Content />
   </article>
-  {caseStudy && (
-    <nav class="case-nav" aria-label="Related work">
+  <nav class="case-nav" aria-label="More notes">
+    {caseStudy && (
       <p>
         This is part of a larger project:{' '}
         <a href={`/work/${caseStudy.id}/`}>{caseStudy.data.title}</a>
       </p>
-    </nav>
-  )}
+    )}
+    <p>
+      <a href="/notes/">Back to all notes</a>
+    </p>
+  </nav>
 </Layout>
