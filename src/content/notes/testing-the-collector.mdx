@@ -1,0 +1,60 @@
+---
+title: Testing with fakes, stubs, and a real database
+description: What I learned writing tests for a small Python data collector, including a mistake that only a real Postgres database could catch.
+date: 2027-01-11
+category: desk
+tags: [python, testing]
+draft: true
+---
+
+I wanted [the collector](/notes/collecting-train-times/) to be testable from the start. It asks the MBTA for train times once a minute and saves them to a database, and I didn't want most of my tests to depend on either one.
+
+This was my first time writing the stand-ins for those myself, and the names for them were new to me. Claude helped me understand the concepts, and I wrote the tests.
+
+## Passing everything in
+
+The collector's main function is given everything that can vary, including the current time. This is how the tests call it:
+
+```python
+run(
+    env,
+    open_store=self.store_opener.open,
+    open_client=self.client_opener.open,
+    clock=self.clock,
+    sleep=self.sleep,
+    polls=polls,
+)
+```
+
+When the collector runs for real, it gets the real database, API, and clock. In a test, the clock returns times I picked, and the sleep function only records how long it was asked to wait. That lets me test three polls in a row without waiting for the minutes in between.
+
+## Fakes, stubs, and mocks
+
+- **A fake** is a simpler version that really works. My fake store keeps responses in a dictionary where the real one uses Postgres.
+- **A stub** gives back canned answers. My stand-in for the MBTA returns responses I saved from the real API.
+- **A mock** is told which calls to expect, and the test fails if they don't happen. I didn't end up needing one.
+
+People don't always use the names that way, and neither did I. My stub is called `FakeMbtaClient`, and the tool I used for canned web responses, from the `httpx` library, is called `MockTransport`.
+
+## What the fake couldn't catch
+
+The store's whole job is saving to Postgres, so I tested it against a real Postgres database in Docker. The first time I set up the table, I made the source and the fetch time unique separately, when I needed [each pair to be unique](/notes/collecting-train-times/#unique-pairs). The Postgres test failed, and that's how I found out.
+
+A test that used the fake store would have passed. This is how the fake checks for duplicates:
+
+```python
+if (source, fetched_at) in self.snapshots:
+    return False
+```
+
+It checks the pair, because that's the rule I had in mind. It has no way to know that the real table is following a different one.
+
+## Testing the tests
+
+The fakes feel like a lot of extra code. They have 11 tests of their own, which seemed a little excessive while I was writing them. But if a fake is wrong, the tests that use it can't be trusted, and having them makes the collector much safer to change.
+
+## What the tests missed
+
+Between midnight and 3 a.m., the collector was asking for the wrong trains. The MBTA counts those hours as part of the day before, so 12:30 a.m. is 24:30, but the collector treated it as 00:30.
+
+I had a test for that time of night, and it passed. I'd made the same wrong assumption in the test as I had in the code. It came up later because [the display](/notes/magtag-train-display/) handles those hours correctly, and the two didn't match. I've since fixed the collector and the test.
