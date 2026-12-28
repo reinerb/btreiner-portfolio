@@ -36,9 +36,16 @@ export function tagsWithPages(notes: Note[]): Tag[] {
   );
 }
 
-export function noteTopics({ data }: Note): string {
-  const tags = data.tags.map((tag) => TAGS[tag]).join(', ');
-  return `${CATEGORIES[data.category]} · ${tags.charAt(0).toUpperCase()}${tags.slice(1)}`;
+export function tagLabels({ data }: Note): { tag: Tag; label: string }[] {
+  return data.tags.map((tag, index) => {
+    const label: string = TAGS[tag];
+    return { tag, label: index === 0 ? label.charAt(0).toUpperCase() + label.slice(1) : label };
+  });
+}
+
+export function noteTopics(note: Note): string {
+  const tags = tagLabels(note).map(({ label }) => label);
+  return `${CATEGORIES[note.data.category]} · ${tags.join(', ')}`;
 }
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
