@@ -2,12 +2,15 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import ProjectEntry from '../components/ProjectEntry.astro';
+import NoteList from '../components/NoteList.astro';
+import { getNotes } from '../lib/notes';
 import { SITE } from '../site';
 import { mailtoLink } from '../lib/email';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const caseStudies = projects.filter((entry) => entry.data.tier === 'case-study');
 const shortEntries = projects.filter((entry) => entry.data.tier === 'short');
+const latestNotes = (await getNotes()).slice(0, 3);
 
 // Remove this, and {jobSearch} in the Contact section, when the job search is over.
 const jobSearch =
@@ -56,6 +59,16 @@ const person = {
       <ProjectEntry entry={entry} />
     ))}
   </section>
+
+  {latestNotes.length > 0 && (
+    <section id="notes">
+      <h2>Notes</h2>
+      <NoteList notes={latestNotes} compact />
+      <p>
+        <a href="/notes/">See all notes</a>
+      </p>
+    </section>
+  )}
 
   <section id="contact">
     <h2>Contact</h2>
