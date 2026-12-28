@@ -3,8 +3,10 @@ import { CATEGORIES, TAGS } from '../notes';
 
 export type Note = CollectionEntry<'notes'>;
 export type Category = Note['data']['category'];
+export type Tag = Note['data']['tags'][number];
 
 const RESERVED = [...Object.keys(CATEGORIES), 'tags'];
+const POSTS_FOR_TAG_PAGE = 3;
 
 export async function getNotes(): Promise<Note[]> {
   const notes = await getCollection('notes');
@@ -25,6 +27,13 @@ export async function getNotes(): Promise<Note[]> {
 export function usedCategories(notes: Note[]): Category[] {
   const all = Object.keys(CATEGORIES) as Category[];
   return all.filter((category) => notes.some((note) => note.data.category === category));
+}
+
+export function tagsWithPages(notes: Note[]): Tag[] {
+  const all = Object.keys(TAGS) as Tag[];
+  return all.filter(
+    (tag) => notes.filter((note) => note.data.tags.includes(tag)).length >= POSTS_FOR_TAG_PAGE,
+  );
 }
 
 export function noteTopics({ data }: Note): string {

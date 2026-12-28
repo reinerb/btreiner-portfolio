@@ -1,8 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import NoteList from '../../components/NoteList.astro';
-import { getNotes, usedCategories, type Category, type Note } from '../../lib/notes';
-import { CATEGORIES, CATEGORY_DESCRIPTIONS } from '../../notes';
+import { getNotes, tagsWithPages, usedCategories, type Category, type Note } from '../../lib/notes';
+import { CATEGORIES, CATEGORY_DESCRIPTIONS, TAGS } from '../../notes';
 import { SITE } from '../../site';
 
 interface Props {
@@ -11,7 +11,7 @@ interface Props {
   intro: string;
   notes: Note[];
   categories: Category[];
-  current?: Category;
+  current?: Category | 'all';
 }
 
 export async function getStaticPaths() {
@@ -30,6 +30,7 @@ export async function getStaticPaths() {
         'Short posts about what I’m learning and working on, mostly Python, data, and electronics.',
       notes,
       categories,
+      current: 'all',
     },
   };
 
@@ -45,7 +46,18 @@ export async function getStaticPaths() {
     },
   }));
 
-  return [all, ...byCategory];
+  const byTag = tagsWithPages(notes).map((tag) => ({
+    params: { list: `tags/${tag}` },
+    props: {
+      title: `Notes tagged ${TAGS[tag]}`,
+      description: `Posts tagged ${TAGS[tag]} in Benjamin Reiner’s notes, newest first.`,
+      intro: 'Every post with this tag, newest first.',
+      notes: notes.filter((note) => note.data.tags.includes(tag)),
+      categories,
+    },
+  }));
+
+  return [all, ...byCategory, ...byTag];
 }
 
 const { title, description, intro, notes, categories, current } = Astro.props;
@@ -60,7 +72,7 @@ const { title, description, intro, notes, categories, current } = Astro.props;
     <dl class="facts">
       <div>
         <dt>
-          <a href="/notes/" aria-current={current ? undefined : 'page'}>
+          <a href="/notes/" aria-current={current === 'all' ? 'page' : undefined}>
             All
           </a>
         </dt>
