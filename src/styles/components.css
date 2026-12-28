@@ -74,6 +74,19 @@
     }
   }
 
+  .notes-categories {
+    view-transition-name: notes-categories;
+
+    [aria-current='page'] {
+      color: var(--text);
+      text-decoration: none;
+    }
+  }
+
+  .notes-posts {
+    view-transition-name: notes-posts;
+  }
+
   .note pre {
     margin: 1.4em 0;
     padding: 0.9em 1.1em;

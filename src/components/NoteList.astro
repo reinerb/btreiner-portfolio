@@ -10,7 +10,7 @@ const { notes } = Astro.props;
 ---
 
 {notes.map((note) => (
-  <article class="entry">
+  <article class="entry" style={`view-transition-name: entry-${note.id}`}>
     <h3 style={`view-transition-name: ${note.id}`}>
       <a href={`/notes/${note.id}/`}>{note.data.title}</a>
     </h3>

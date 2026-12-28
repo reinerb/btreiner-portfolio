@@ -10,7 +10,8 @@ interface Props {
   description: string;
   intro: string;
   notes: Note[];
-  categories?: Category[];
+  categories: Category[];
+  current?: Category;
 }
 
 export async function getStaticPaths() {
@@ -39,45 +40,50 @@ export async function getStaticPaths() {
       description: `Posts in the ${CATEGORIES[category]} category of Benjamin Reiner’s notes, newest first.`,
       intro: CATEGORY_DESCRIPTIONS[category],
       notes: notes.filter((note) => note.data.category === category),
+      categories,
+      current: category,
     },
   }));
 
   return [all, ...byCategory];
 }
 
-const { title, description, intro, notes, categories } = Astro.props;
+const { title, description, intro, notes, categories, current } = Astro.props;
 ---
 
 <Layout title={`${title} · ${SITE.name}`} description={description}>
   <h1>{title}</h1>
   <p>{intro}</p>
 
-  {categories && (
-    <section>
-      <h2>Categories</h2>
-      <dl class="facts">
-        {categories.map((category) => (
-          <div>
-            <dt>
-              <a href={`/notes/${category}/`}>{CATEGORIES[category]}</a>
-            </dt>
-            <dd>{CATEGORY_DESCRIPTIONS[category]}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  )}
+  <section class="notes-categories">
+    <h2>Categories</h2>
+    <dl class="facts">
+      <div>
+        <dt>
+          <a href="/notes/" aria-current={current ? undefined : 'page'}>
+            All
+          </a>
+        </dt>
+        <dd>Every post, newest first.</dd>
+      </div>
+      {categories.map((category) => (
+        <div>
+          <dt>
+            <a
+              href={`/notes/${category}/`}
+              aria-current={category === current ? 'page' : undefined}
+            >
+              {CATEGORIES[category]}
+            </a>
+          </dt>
+          <dd>{CATEGORY_DESCRIPTIONS[category]}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
 
-  <section>
+  <section class="notes-posts">
     <h2>Posts</h2>
     <NoteList notes={notes} />
   </section>
-
-  {!categories && (
-    <nav class="case-nav" aria-label="More notes">
-      <p>
-        <a href="/notes/">All notes</a>
-      </p>
-    </nav>
-  )}
 </Layout>
