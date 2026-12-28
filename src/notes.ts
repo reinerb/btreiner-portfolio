@@ -22,3 +22,6 @@ export const TAGS = {
   birding: 'birding',
   hiking: 'hiking',
 } as const;
+
+export const NOTES_DESCRIPTION =
+  'Short posts by Benjamin Reiner about what he’s learning and working on, mostly Python, data, and electronics.';

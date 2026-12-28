@@ -1,8 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import NoteList from '../../components/NoteList.astro';
+import FeedLink from '../../components/FeedLink.astro';
 import { getNotes, tagsWithPages, usedCategories, type Category, type Note } from '../../lib/notes';
-import { CATEGORIES, CATEGORY_DESCRIPTIONS, TAGS } from '../../notes';
+import { CATEGORIES, CATEGORY_DESCRIPTIONS, TAGS, NOTES_DESCRIPTION } from '../../notes';
 import { SITE } from '../../site';
 
 interface Props {
@@ -24,8 +25,7 @@ export async function getStaticPaths() {
     params: { list: undefined },
     props: {
       title: 'Notes',
-      description:
-        'Short posts by Benjamin Reiner about what he’s learning and working on, mostly Python, data, and electronics.',
+      description: NOTES_DESCRIPTION,
       intro:
         'Short posts about what I’m learning and working on, mostly Python, data, and electronics.',
       notes,
@@ -64,6 +64,7 @@ const { title, description, intro, notes, categories, current } = Astro.props;
 ---
 
 <Layout title={`${title} · ${SITE.name}`} description={description}>
+  <FeedLink slot="head" />
   <h1>{title}</h1>
   <p>{intro}</p>
 
@@ -76,7 +77,9 @@ const { title, description, intro, notes, categories, current } = Astro.props;
             All
           </a>
         </dt>
-        <dd>Every post, newest first.</dd>
+        <dd>
+          Every post, newest first. There’s also an <a href="/notes/rss.xml">RSS feed</a>.
+        </dd>
       </div>
       {categories.map((category) => (
         <div>

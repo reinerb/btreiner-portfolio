@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import NoteDate from '../../components/NoteDate.astro';
+import FeedLink from '../../components/FeedLink.astro';
 import { getNotes, tagLabels, tagsWithPages } from '../../lib/notes';
 import { CATEGORIES } from '../../notes';
 import { SITE } from '../../site';
@@ -23,6 +24,7 @@ if (project && !caseStudy) {
 ---
 
 <Layout title={`${title} · ${SITE.name}`} description={description}>
+  <FeedLink slot="head" />
   <article class="note">
     <header class="case-header">
       <h1 style={`view-transition-name: ${note.id}`}>{title}</h1>
