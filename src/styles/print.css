@@ -106,15 +106,12 @@
       }
 
       section {
-        margin-top: 1em;
-        padding-top: 0.6em;
-        padding-left: 1.45in;
+        margin-top: 0.7em;
+        padding-top: 0.4em;
       }
 
       section > h2 {
-        float: left;
-        width: 1.15in;
-        margin: 0 0 0 -1.45in;
+        margin: 0 0 0.2em;
         font-size: 1.15em;
       }
 
@@ -127,7 +124,7 @@
       }
 
       article {
-        margin-bottom: 0.7em;
+        margin-bottom: 0.5em;
         break-inside: avoid;
       }
 

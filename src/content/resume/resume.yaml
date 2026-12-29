@@ -1,14 +1,14 @@
 contact:
   name: Benjamin Reiner
   title: Software Developer
-  region: Attleboro area, MA
+  region: Attleboro, MA
   email: hello@btreiner.com
   website: btreiner.com
   github: github.com/reinerb
   linkedin: linkedin.com/in/benjamin-t-reiner
 
 summary: >-
-  Developer since 2019, working mostly on the back end of websites for nonprofits, community organizations, and small businesses. Builds integrations, scheduled jobs, and data pipelines that connect sites to other services, along with tools that non-technical staff can run on their own. Works mainly in object-oriented PHP and Python, uses Claude Code and the Claude API, and has served as technical lead for a junior developer.
+  Developer since 2019, working mostly on the back end of websites for nonprofits, community organizations, and small businesses. Builds integrations and scheduled data jobs that connect sites to other services, along with tools that non-technical staff can run on their own. Works mainly in object-oriented PHP and Python, uses Claude Code and the Claude API, and has served as technical lead for a junior developer.
 # Remove this line when the job search is over.
 summaryClosing: >-
   Looking for a full-time backend or data role on an engineering team, ideally at an organization working on conservation, climate, animal protection, or public services.
@@ -21,7 +21,7 @@ experience:
     bullets:
       - "Cut text alert delivery from about 1.5 hours to about 20 minutes for the Block Island Ferry’s 4,400 subscribers by replacing a WordPress plugin with a custom Twilio integration. It imports and stores subscriber data, handles opt-ins and STOP replies through a webhook, and sends in batches with Action Scheduler to stay under Twilio’s rate limit."
       - "Built an alert system that lets ferry staff post an alert from one screen and choose whether it also goes to Facebook, Instagram, X, and text subscribers. Facebook and Instagram posting runs through Make, and X posting goes through its API directly, with failures reported in the editor."
-      - "Led the rebuild of the Block Island Ferry website (about 3,000 daily users), moving it from an aging WPBakery page-builder theme to a custom WordPress theme. Set up the schedule as structured data, with date ranges, shared groups of days, and priority-based one-day overrides, so any office staff member can update it, including from a phone. Also integrated Shopify and led the stakeholder sessions that set the scope."
+      - "Led the rebuild of the Block Island Ferry website (about 3,000 daily users), moving it from an aging WPBakery page-builder theme to a custom WordPress theme. Set up the schedule as structured data, with date ranges, shared groups of days, and priority-based one-day overrides, so any office staff member can update it, including from a phone. Also integrated Shopify."
       - "Traced a client’s long-running hosting costs to images bypassing a Next.js site’s image optimization, cutting Storyblok bandwidth from about 40 GB a day to about 3 GB."
       - "Served as technical lead after the agency hired a junior developer in January 2026: reviewed his pull requests, assigned work, wrote onboarding docs, and built a starter template (Vite, TypeScript, SCSS, Timber/Twig) with an MVC-style structure that cut setup time on new builds."
       - "As the agency’s first dedicated web developer, gathered requirements and wrote specs for new builds, worked with the design, media, and client services teams on project planning, and documented each site before leaving so the team could keep it running."
@@ -30,9 +30,8 @@ experience:
     location: "Sudbury, MA (remote)"
     dates: "March 2020 – February 2024"
     bullets:
-      - "Built and maintained WordPress sites for nonprofits, religious organizations, and small businesses, handling each project from intake and requirements through deployment and handoff."
+      - "Built and maintained WordPress sites for nonprofits, religious organizations, and small businesses, from requirements through deployment and handoff."
       - "Built a headless site for a healthcare client: a Next.js front end on a WordPress backend, with view tracking to show the most-read articles."
-      - "Applied SEO and WCAG accessibility standards across client projects, and extended sites with custom PHP functionality."
   - title: "Web Designer & Technology Consultant (Contract)"
     organization: "First Parish of Sudbury"
     location: "Sudbury, MA (hybrid)"
@@ -50,6 +49,14 @@ projects:
       - "A Python command-line tool, run on schedules with GitHub Actions, that checks a website for outages, changed pages, and broken links, and keeps results in Airtable."
       - "Sends new and changed pages to the Claude API for review using the Message Batches API and structured outputs. Make sends alerts and a weekly digest to Discord and email."
       - "Moved Airtable access into one module and passed each command what it needs, so tests can use a fake Airtable table and a fake website. Test coverage rose from 68% to 86%, and CI enforces strict type checking and an 85% coverage floor."
+  - name: "MBTA train tracker"
+    kind: "Personal project, in progress"
+    year: "2026"
+    link: "github.com/reinerb/mbta-tracker"
+    bullets:
+      - "The first step of a data pipeline: a Python collector, running in Docker on a home server, that saves the MBTA’s schedules and live predictions for one station to Postgres every minute."
+      - "Tested the storage code against a real Postgres database, and the rest with in-memory fakes and stubbed API responses."
+      - "Built an e-ink display of upcoming trains in CircuitPython on an Adafruit MagTag."
   - name: "btreiner.com"
     kind: "Personal project"
     year: "2026"
@@ -60,7 +67,7 @@ projects:
 
 skills:
   - label: "Languages"
-    items: "PHP (object-oriented, Composer, dependency injection, MVC structure), Python, JavaScript/TypeScript, SQL (MySQL), HTML, CSS/SASS"
+    items: "PHP (object-oriented, Composer, dependency injection, MVC structure), Python, JavaScript/TypeScript, SQL (MySQL, PostgreSQL), HTML, CSS/SASS"
   - label: "Integrations and data"
     items: "REST APIs, webhooks, scheduled and batched jobs (Action Scheduler, GitHub Actions, cron), Twilio, Make, Airtable, social platform APIs, CSV imports"
   - label: "Testing and CI"
@@ -70,7 +77,7 @@ skills:
   - label: "CMS and frameworks"
     items: "WordPress (custom themes and plugins, ACF, WP-CLI, headless), Timber/Twig, Next.js, React, Astro, Keystatic, Storyblok, Shopify"
   - label: "Hosting and operations"
-    items: "DNS, email deliverability (SPF, DKIM, DMARC), SSL/TLS, SSH/SFTP, Cloudflare, WP Engine, cPanel, Plesk, backups, staging, site migrations"
+    items: "DNS, email deliverability (SPF, DKIM, DMARC), SSL/TLS, SSH/SFTP, Docker, Cloudflare, WP Engine, cPanel, Plesk, backups, staging, site migrations"
   - label: "Web and site health"
     items: "responsive and accessible (WCAG) UI, Tailwind, SEO, Google Analytics and Search Console, security practices (sanitization, escaping, prepared statements)"
   - label: "Collaboration"

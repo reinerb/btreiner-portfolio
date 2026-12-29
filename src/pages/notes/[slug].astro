@@ -1,11 +1,12 @@
 ---
+import { isoDate } from '../../lib/notes';
 import { getEntry, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import NoteDate from '../../components/NoteDate.astro';
 import FeedLink from '../../components/FeedLink.astro';
 import { getNotes, tagLabels, tagsWithPages } from '../../lib/notes';
 import { CATEGORIES } from '../../notes';
-import { SITE } from '../../site';
+import { SITE, PERSON_ID } from '../../site';
 
 export async function getStaticPaths() {
   const notes = await getNotes();
@@ -21,9 +22,27 @@ const caseStudy = project && (await getEntry(project));
 if (project && !caseStudy) {
   throw new Error(`${note.id}: there's no case study called "${project.id}" in src/content/work/.`);
 }
+
+const posting = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  datePublished: isoDate(date),
+  dateModified: isoDate(updated ?? date),
+  author: {
+    '@type': 'Person',
+    '@id': PERSON_ID,
+    name: SITE.name,
+    url: new URL('/', Astro.site).href,
+  },
+};
 ---
 
-<Layout title={`${title} · ${SITE.name}`} description={description}>
+<Layout title={`${title} · ${SITE.name}`} description={description} type="article">
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(posting)} />
+  <meta property="article:published_time" content={isoDate(date)} slot="head" />
   <FeedLink slot="head" />
   <article class="note">
     <header class="case-header">

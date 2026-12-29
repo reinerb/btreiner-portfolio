@@ -1,5 +1,6 @@
 ---
 title: Moving this site off headless WordPress
+metaTitle: Moving a portfolio from headless WordPress to Astro
 description: How Benjamin Reiner moved his website from headless WordPress to Astro on Cloudflare, which CMS options he considered, and why he chose plain Markdown.
 client: Personal project
 role: Developer
@@ -13,7 +14,7 @@ stack:
   - Lighthouse CI
 code: https://github.com/reinerb/btreiner-portfolio
 outcome: >-
-  I moved this site from headless WordPress and Next.js to a static Astro site on Cloudflare, launched October 28, 2026. Updating it now means writing a Markdown file and merging a pull request.
+  I moved this site from headless WordPress and Next.js to a static Astro site on Cloudflare, launched October 29, 2026. Updating it now means writing a Markdown file and merging a pull request.
 ---
 
 ## The old site
@@ -54,12 +55,8 @@ Each pull request also runs accessibility scans in light and dark themes, Lighth
 
 ## Moving the old addresses
 
-The old site had ten addresses, and the new one still answers at all of them. The home and about pages stayed where they were. The old contact page sends visitors to the Contact section of the home page. The ferry alerts piece and the ferry rebuild piece each go to their new case study, and the theme boilerplate piece goes to the smaller projects. Three of the six portfolio pieces aren't on the new site, so their addresses, along with the portfolio archive, send visitors to the work list. The redirect tests run against Cloudflare's local development server, so they exercise the real redirect file. [Chickadee](/work/chickadee/) is checking the old addresses, and I'll add anything it finds that I missed.
+The old site had ten addresses, and the new one still answers at all of them. The home and about pages stayed where they were. The old contact page sends visitors to the Contact section of the home page. The ferry alerts piece and the ferry rebuild piece each go to their new case study, and the theme boilerplate piece goes to the smaller projects. Three of the six portfolio pieces aren't on the new site, so their addresses, along with the portfolio archive, send visitors to the work list. The redirect tests run against Cloudflare's local development server, so they exercise the real redirect file. [Chickadee](/work/chickadee/) watched the move. Its uptime checks showed no downtime, and its first link check afterward found no broken links.
 
-## What isn't known yet
+## What I haven't checked
 
-{/* TODO: replace this paragraph with Chickadee's switchover results, and say what, if anything, it found that I'd missed. Move the home page Chickadee line back to past tense at the same time. */}
-
-I'll add what Chickadee finds here once the move has been watched for a while.
-
-I also haven't checked whether Keystatic's local editor works with my MDX components. If hand-editing gets tedious, that's the first thing I'd try.
+I still don't know whether Keystatic's local editor works with my MDX components. If hand-editing gets tedious, that's the first thing I'd try.

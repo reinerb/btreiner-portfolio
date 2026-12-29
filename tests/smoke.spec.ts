@@ -77,7 +77,13 @@ test.describe('server behavior', () => {
     expect(response.headers()['content-type']).toBe('application/speculationrules+json');
   });
 
-  for (const path of ['/robots.txt', '/sitemap-index.xml', '/og-image.png', '/favicon.svg']) {
+  for (const path of [
+    '/robots.txt',
+    '/sitemap-index.xml',
+    '/og-image.png',
+    '/favicon.svg',
+    'apple-touch-icon.png',
+  ]) {
     test(`${path} is served`, async ({ request }) => {
       expect((await request.get(path)).status()).toBe(200);
     });
