@@ -67,7 +67,7 @@ projects:
 
 skills:
   - label: "Languages"
-    items: "PHP (object-oriented, Composer, dependency injection, MVC structure), Python, JavaScript/TypeScript, SQL (MySQL), HTML, CSS/SASS"
+    items: "PHP (object-oriented, Composer, dependency injection, MVC structure), Python, JavaScript/TypeScript, SQL (MySQL, PostgreSQL), HTML, CSS/SASS"
   - label: "Integrations and data"
     items: "REST APIs, webhooks, scheduled and batched jobs (Action Scheduler, GitHub Actions, cron), Twilio, Make, Airtable, social platform APIs, CSV imports"
   - label: "Testing and CI"
@@ -77,7 +77,7 @@ skills:
   - label: "CMS and frameworks"
     items: "WordPress (custom themes and plugins, ACF, WP-CLI, headless), Timber/Twig, Next.js, React, Astro, Keystatic, Storyblok, Shopify"
   - label: "Hosting and operations"
-    items: "DNS, email deliverability (SPF, DKIM, DMARC), SSL/TLS, SSH/SFTP, Cloudflare, WP Engine, cPanel, Plesk, backups, staging, site migrations"
+    items: "DNS, email deliverability (SPF, DKIM, DMARC), SSL/TLS, SSH/SFTP, Docker, Cloudflare, WP Engine, cPanel, Plesk, backups, staging, site migrations"
   - label: "Web and site health"
     items: "responsive and accessible (WCAG) UI, Tailwind, SEO, Google Analytics and Search Console, security practices (sanitization, escaping, prepared statements)"
   - label: "Collaboration"
